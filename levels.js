@@ -2,6 +2,7 @@
 // Elk level is 30 x 17 tegels (32px).
 //
 // Legenda
+//  G  schaduwkrabber (vijand; erop springen schakelt hem 6 sec uit)
 //  #  steen                 h  lage gang (alleen Plons past eronder)
 //  L  lichtbrug (Vonk)      ^  sterrendoorns (gevaar)
 //  D  deur (sleutel)        K  sleutel        k  sleutel in geheime muur
@@ -25,7 +26,7 @@ const LEVELS = [
     },
     hints: [
       'Lopen en springen: {NOVA} voor Vonk, {PIP} voor Plons.',
-      'Een vlaggetje is een checkpoint. Val je in sterrendoorns? Dan begin je daar opnieuw.',
+      'Pas op voor schaduwkrabbers! Spring erbovenop om ze uit te schakelen. Het vlaggetje is een checkpoint.',
       'Vonk springt hoger dan Plons. Stap allebei in het portaal om verder te gaan!',
     ],
     map: [
@@ -42,7 +43,7 @@ const LEVELS = [
       '#                    ###     #',
       '#                            #',
       '#                 ##         #',
-      '# NP i     Fi   ####  i   EE #',
+      '# NP i     Fi G ####  i   EE #',
       '######  ######################',
       '######^^######################',
       '##############################',
@@ -72,7 +73,7 @@ const LEVELS = [
       '#        D                   #',
       '#        D               EE  #',
       '#        ####           ######',
-      '# NP i   hhhh   K     i ######',
+      '# NP i   hhhh   K  G  i ######',
       '##############################',
       '##############################',
       '##############################',
@@ -102,7 +103,7 @@ const LEVELS = [
       '#               1            #',
       '#     LLLLLLLL####           #',
       '# i  #        ####           #',
-      '# NP##        hhhh    F i  EE#',
+      '# NP##        hhhh    F iG EE#',
       '######AAAAAAAA################',
       '######^^^^^^^^################',
       '##############################',
@@ -133,7 +134,7 @@ const LEVELS = [
       '#         y           #      #',
       '#         y 3         #      #',
       '# i       ######      z      #',
-      '# NP      hhhhhh  5 i z    EE#',
+      '# NP      hhhhhh  5 i z  G EE#',
       '##############################',
       '##############################',
       '##############################',
@@ -149,7 +150,7 @@ const LEVELS = [
       'Dit kristal laat de sterrenbrug maar even schijnen. Snel oversteken, allebei!',
       'In de lage gang ligt een plaat. Die opent de poort ook maar even...',
     ],
-    groups: { a: { mode: 'timer', time: 7 }, b: { mode: 'timer', time: 6 } },
+    groups: { a: { mode: 'timer', time: 5 }, b: { mode: 'timer', time: 4.5 } },
     map: [
       '##############################',
       '#                   #        #',
@@ -164,7 +165,7 @@ const LEVELS = [
       '#                   #        #',
       '#                   #        #',
       '#i            ####  x        #',
-      '#NP2        Fih 4h  x     EE #',
+      '#NP2        Fih 4h  x   G EE #',
       '####BBBBBBBB##################',
       '####^^^^^^^^##################',
       '##############################',
@@ -191,7 +192,7 @@ const LEVELS = [
       '#                            #',
       '#                            #',
       '#                            #',
-      '#                    2    EE #',
+      '#                    2   GEE #',
       '#                   ##########',
       '#                   ##########',
       '#                   ##########',
@@ -259,7 +260,7 @@ const LEVELS = [
       '#      fff  x            #   #',
       '#      fkf  x        q   #   #',
       '# i   ######x       ###  D   #',
-      '# NP  hhhhf4x  F         D EE#',
+      '# NP  hhhhf4x  F   G     D EE#',
       '##############################',
       '##############################',
       '##############################',
@@ -306,7 +307,7 @@ const LEVELS = [
     hints: [
       'Plons neemt de lift — maar alleen zolang Vonk het kristal vasthoudt.',
     ],
-    groups: { a: { mode: 'hold' }, b: { mode: 'timer', time: 8 } },
+    groups: { a: { mode: 'hold' }, b: { mode: 'timer', time: 6 } },
     movers: [
       { x: 17, y: 14, w: 2, dx: 0, dy: -10, speed: 90, g: 'a' },
     ],
@@ -314,7 +315,7 @@ const LEVELS = [
       '##############################',
       '#                            #',
       '#                            #',
-      '#         5               EE #',
+      '#         5               EEG#',
       '#        ########BBBBBBBB#####',
       '#                            #',
       '#      LL                    #',
@@ -375,7 +376,7 @@ const LEVELS = [
     legend: { '7': { t: 'plate', g: 'd' } },
     groups: {
       a: { mode: 'toggle' },
-      b: { mode: 'timer', time: 5 },
+      b: { mode: 'timer', time: 3.5 },
       c: { mode: 'hold' },
       d: { mode: 'hold' },
       e: { latch: ['c', 'd'] },
@@ -391,7 +392,7 @@ const LEVELS = [
       '#       #                    #',
       '#       #                    #',
       '#       #                    #',
-      '#       #                 EE #',
+      '#       #                 EEG#',
       '#       #               ######',
       '#       #               ######',
       '#       x        2      ######',
