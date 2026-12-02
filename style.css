@@ -1,0 +1,94 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font-family: "Press Start 2P", "Courier New", monospace; color: #fff1e8; }
+#wrap { position: relative; }
+canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* CRT: scanlines + vignet */
+#wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.22) 3px, rgba(0, 0, 0, 0) 4px),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+#ui { position: absolute; left: 0; top: 0; pointer-events: none; }
+.screen { position: absolute; inset: 0; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.2em; }
+.screen.hidden { display: none; }
+.screen.dim { background: rgba(0, 0, 0, 0.55); }
+
+.title-block { text-align: center; margin-top: -3em; margin-bottom: 1.6em; }
+.kicker { color: #ffec27; font-size: 0.6em; margin: 0 0 1em; letter-spacing: 0.1em; }
+h1 { font-size: 2.8em; margin: 0; line-height: 1.1; font-weight: normal; text-shadow: 0.12em 0.12em 0 #7e2553, 0.24em 0.24em 0 #000; }
+.t-nova { color: #ff6c24; } .t-pip { color: #29adff; } .amp { color: #ff77a8; font-size: 0.6em; }
+h2 { margin: 0.9em 0 0; font-weight: normal; font-size: 0.8em; color: #c2c3c7; }
+h3 { margin: 0 0 0.8em; font-size: 1.1em; color: #ffec27; font-weight: normal; text-shadow: 0.15em 0.15em 0 #000; }
+h4 { margin: 0 0 0.6em; font-size: 0.8em; font-weight: normal; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.menu-buttons { display: flex; flex-direction: column; gap: 0.8em; align-items: stretch; min-width: 20em; }
+.row { display: flex; gap: 0.7em; justify-content: center; flex-wrap: wrap; }
+button {
+  font: inherit; font-size: 0.65em; color: #fff1e8; background: #1d2b53; text-transform: uppercase;
+  border: 0.25em solid #fff1e8; border-radius: 0; padding: 0.9em 1.2em; cursor: pointer;
+  box-shadow: 0.35em 0.35em 0 #000; line-height: 1.4;
+}
+button:hover, button:focus-visible { outline: none; background: #ff004d; color: #fff1e8; }
+button:active { transform: translate(0.35em, 0.35em); box-shadow: none; }
+button.big { font-size: 0.85em; background: #7e2553; border-color: #ffec27; color: #ffec27; }
+button.big:hover, button.big:focus-visible { background: #ffec27; color: #000; }
+button small { display: block; font-size: 0.6em; opacity: 0.8; margin-top: 0.6em; text-transform: none; }
+
+.panel { background: #111d35; border: 0.3em solid #fff1e8; outline: 0.3em solid #000; padding: 1.4em 1.6em; box-shadow: 0.6em 0.6em 0 #000; text-align: center; }
+.panel.card { max-width: 38em; }
+.panel.wide { width: min(58em, 96%); }
+.panel p { line-height: 1.9; font-size: 0.62em; }
+.sub { margin: 0 0 1em; color: #83769c; }
+#intro-text b, .help b { color: #ffec27; font-weight: normal; }
+
+.mode-pick { display: flex; gap: 0.6em; justify-content: center; align-items: center; margin-bottom: 0.6em; font-size: 0.6em; }
+.chip { font-size: 0.9em; padding: 0.6em 0.8em; background: #000; border-color: #5f574f; color: #83769c; }
+.chip.sel { background: #008751; border-color: #00e436; color: #fff1e8; }
+
+#constellation { position: relative; width: 100%; aspect-ratio: 100 / 46; margin: 0.6em 0 1.4em; }
+#constellation svg, .mini-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#constellation line, .mini-map line { stroke: #5f574f; stroke-width: 0.5; stroke-dasharray: 1 1; }
+#constellation line.lit, .mini-map line.lit { stroke: #ffec27; stroke-dasharray: none; }
+.lvl-star { position: absolute; transform: translate(-50%, -50%); width: 2.6em; height: 2.6em; padding: 0; font-size: 0.7em;
+  background: #1d2b53; border-color: #c2c3c7; box-shadow: 0.25em 0.25em 0 #000; }
+.lvl-star .num { color: #fff1e8; }
+.lvl-star .lbl { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.6em; color: #c2c3c7; margin-top: 0.9em; text-transform: none; }
+.lvl-star.done { background: #ffa300; border-color: #ffec27; }
+.lvl-star.done .num { color: #000; }
+.lvl-star.locked { background: #000; border-color: #5f574f; box-shadow: none; cursor: default; }
+.lvl-star.locked .num, .lvl-star.locked .lbl { color: #5f574f; }
+.lvl-star:hover, .lvl-star:focus-visible { background: #ff004d; border-color: #fff1e8; }
+.lvl-star:active { transform: translate(-50%, -50%); }
+
+.mini-map { position: relative; width: 100%; height: 6em; margin: 0.6em 0 1.2em; }
+.mini-star { position: absolute; width: 0.6em; height: 0.6em; transform: translate(-50%, -50%); background: #5f574f; }
+.mini-star.done { background: #ffec27; }
+.mini-star.new { width: 1em; height: 1em; background: #fff1e8; animation: blink 0.4s steps(1) 6; box-shadow: 0 0 0 0.2em #ff004d; }
+
+kbd { display: inline-block; min-width: 1.8em; padding: 0.3em 0.4em; background: #fff1e8; color: #000; font-family: inherit; font-size: 0.85em; box-shadow: 0.2em 0.2em 0 #5f574f; text-align: center; margin: 0 0.1em; }
+.ctrl-grid { display: flex; gap: 1em; justify-content: center; margin: 0.6em 0 1.4em; font-size: 0.6em; }
+.ctrl { display: flex; flex-direction: column; gap: 0.9em; padding: 1em 1.2em; background: #000; line-height: 1.6; }
+.ctrl.nova, .hcard.nova { border: 0.25em solid #ff6c24; }
+.ctrl.pip, .hcard.pip { border: 0.25em solid #29adff; }
+.ctrl.solo { border: 0.25em solid #ff77a8; }
+.ctrl small { color: #83769c; }
+.help-cols { display: flex; gap: 1em; justify-content: center; margin: 0.6em 0; }
+.hcard { flex: 1; text-align: left; padding: 1em; background: #000; }
+.hcard p { margin: 0 0 0.6em; }
+.hcard.nova h4 { color: #ff6c24; } .hcard.pip h4 { color: #29adff; }
+.hcard ul { margin: 0.4em 0 0; padding-left: 1.4em; line-height: 2; font-size: 0.6em; }
+.c-light { color: #29adff !important; }
+.help-line { margin: 0.7em 0; }
+.help-line.small { font-size: 0.5em !important; color: #83769c; }
+
+.ending-text { position: absolute; top: 44%; left: 0; right: 0; text-align: center; animation: fadein 2.5s steps(10); }
+.ending-text h1 { font-size: 1.5em; color: #ffec27; }
+.ending-text p { font-size: 0.6em; line-height: 2; text-shadow: 0.15em 0.15em 0 #000; margin: 1.2em 0 1.4em; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+#scr-ending { justify-content: flex-start; }

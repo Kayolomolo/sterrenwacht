@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vonk &amp; Plons — De Gebroken Sterrenwacht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="ui">
+
+    <section id="scr-menu" class="screen center">
+      <div class="title-block">
+        <p class="kicker">* 1-2 SPELERS · STERRENPUZZEL *</p>
+        <h1><span class="t-nova">Vonk</span> <span class="amp">&amp;</span> <span class="t-pip">Plons</span></h1>
+        <h2>De Gebroken Sterrenwacht</h2>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-duo" class="big">Samen spelen <small>2 spelers · WASD + pijltjes</small></button>
+        <button id="btn-solo" class="big">Alleen spelen <small>1 speler · wissel met Tab</small></button>
+        <div class="row">
+          <button id="btn-levels">Levels</button>
+          <button id="btn-help">Hoe speel je?</button>
+          <button id="btn-mute">Geluid: aan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scr-levels" class="screen hidden">
+      <div class="panel wide">
+        <h3>De Sterrenkaart</h3>
+        <p class="sub" id="levels-progress"></p>
+        <div class="mode-pick">
+          <span>Spelen als:</span>
+          <button id="btn-mode-duo" class="chip">Samen (2 spelers)</button>
+          <button id="btn-mode-solo" class="chip">Alleen (1 speler)</button>
+        </div>
+        <div id="constellation"></div>
+        <button id="btn-levels-back">← Terug</button>
+      </div>
+    </section>
+
+    <section id="scr-help" class="screen hidden">
+      <div class="panel wide help">
+        <h3>Hoe speel je?</h3>
+        <div class="help-cols">
+          <div class="hcard nova">
+            <h4>Vonk het vuurwezen</h4>
+            <p><kbd>A</kbd> <kbd>D</kbd> lopen · <kbd>W</kbd> springen</p>
+            <ul>
+              <li>Springt hoog</li>
+              <li>Loopt over <b class="c-light">lichtbruggen</b></li>
+              <li>Zet <b>lichtkristallen</b> aan</li>
+              <li>Duwt <b>sterrenkisten</b></li>
+            </ul>
+          </div>
+          <div class="hcard pip">
+            <h4>Plons het waterwezen</h4>
+            <p><kbd>←</kbd> <kbd>→</kbd> lopen · <kbd>↑</kbd> springen</p>
+            <ul>
+              <li>Past door <b>lage gangen</b></li>
+              <li>Drukt <b>zwaartekrachtplaten</b> in</li>
+              <li>Kan op Vonk's hoofd springen</li>
+              <li>Valt door lichtbruggen heen</li>
+            </ul>
+          </div>
+        </div>
+        <p class="help-line">Breng <b>allebei</b> naar het sterrenportaal. Platen en kristallen openen poorten en bruggen in <b>dezelfde kleur</b>.</p>
+        <p class="help-line"><kbd>R</kbd> herstart · <kbd>Esc</kbd> pauze · <kbd>M</kbd> geluid · Alleen spelen: <kbd>Tab</kbd>/<kbd>Q</kbd> wisselen</p>
+        <p class="help-line small">Controller: stick/D-pad lopen, A springen, Y of schouderknop wisselen, Start pauze, Select herstart. Bij samen spelen bestuurt controller 1 Vonk en controller 2 Plons.</p>
+        <button id="btn-help-back">← Terug</button>
+      </div>
+    </section>
+
+    <section id="scr-intro" class="screen center dim">
+      <div class="panel card">
+        <p class="kicker" id="intro-num"></p>
+        <h3 id="intro-title"></h3>
+        <p id="intro-text"></p>
+        <div id="intro-controls"></div>
+        <button id="btn-intro-go" class="big">Spelen! <small>Enter / spring</small></button>
+      </div>
+    </section>
+
+    <section id="scr-pause" class="screen center dim hidden">
+      <div class="panel card">
+        <h3>Pauze</h3>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="big">Verder spelen</button>
+          <button id="btn-restart">Level opnieuw (R)</button>
+          <button id="btn-pause-levels">Levelselectie</button>
+          <button id="btn-pause-menu">Hoofdmenu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scr-complete" class="screen center dim hidden">
+      <div class="panel card">
+        <p class="kicker blink">* LEVEL GEHAALD *</p>
+        <h3 id="complete-title"></h3>
+        <p id="complete-text"></p>
+        <div id="complete-map" class="mini-map"></div>
+        <div class="menu-buttons">
+          <button id="btn-next" class="big">Volgend level ▶</button>
+          <div class="row">
+            <button id="btn-replay">Nog een keer</button>
+            <button id="btn-complete-menu">Sterrenkaart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scr-ending" class="screen hidden">
+      <div class="ending-text">
+        <h1>De sterrenkaart is hersteld!</h1>
+        <p>Dankzij Vonk en Plons schijnen alle sterren weer boven de Sterrenwacht.<br>Samen kwamen ze verder dan alleen ooit had gekund.</p>
+        <button id="btn-ending-menu">Terug naar het menu</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
