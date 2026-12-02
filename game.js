@@ -355,7 +355,7 @@ function loadLevel(idx) {
           if (d.hide) { lv.items.push({ type: d.hide, x, y, hidden: true, taken: false }); if (d.hide === 'dust') lv.dustTotal++; }
           break;
         case 'exit': lv.exits.push({ x, y }); break;
-        case 'check': lv.checks.push({ x, y, lit: false }); break;
+        case 'check': break; // geen checkpoints: dood = level opnieuw
         case 'sign': lv.signs.push({ x, y, text: (def.hints || [])[signIdx++] || '', show: 0 }); break;
         case 'dust': lv.items.push({ type: 'dust', x, y, taken: false }); lv.dustTotal++; break;
         case 'key': lv.items.push({ type: 'key', x, y, taken: false }); break;
@@ -646,9 +646,7 @@ function updatePlayer(p, dt) {
   if (p.dead) {
     p.dead -= dt;
     if (p.dead <= 0) {
-      p.dead = 0; p.x = p.cp.x; p.y = p.cp.y; p.vx = 0; p.vy = 0; p.trail = []; p.groundRef = null;
-      Sound.play('respawn');
-      burst(p.x + p.w / 2, p.y + p.h / 2, 16, ['#fff6c0', '#bfe8ff'], 100, 0.6);
+      L.restart = true; // dood = hele level opnieuw (afgehandeld aan het begin van step)
     }
     return;
   }
@@ -785,6 +783,14 @@ function exitCenter() {
 }
 
 function step(dt) {
+  if (L.restart) {
+    const deaths = L.deaths;
+    loadLevel(levelIndex);
+    L.deaths = deaths;
+    Sound.play('respawn');
+    for (const q of Object.values(L.players)) burst(q.x + q.w / 2, q.y + q.h / 2, 16, ['#fff6c0', '#bfe8ff'], 100, 0.6);
+    return;
+  }
   L.time += dt;
   if (L.flash) L.flash = Math.max(0, L.flash - dt * 1.5);
   updateGroups(dt);

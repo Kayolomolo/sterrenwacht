@@ -26,7 +26,7 @@ const LEVELS = [
     },
     hints: [
       'Lopen en springen: {NOVA} voor Vonk, {PIP} voor Plons.',
-      'Pas op voor schaduwkrabbers! Spring erbovenop om ze uit te schakelen. Het vlaggetje is een checkpoint.',
+      'Pas op voor schaduwkrabbers! Spring erbovenop om ze uit te schakelen. Ga je dood, dan begint het hele level opnieuw!',
       'Vonk springt hoger dan Plons. Stap allebei in het portaal om verder te gaan!',
     ],
     map: [
